@@ -1,0 +1,5 @@
+*.csv
+!reference_results/*.csv
+__pycache__/
+results/
+*.zip
