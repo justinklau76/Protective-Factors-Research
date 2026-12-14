@@ -1,10 +1,14 @@
-# NSCH 2023–2024 manuscript analysis
+# NSCH 2023–2024 Manuscript Analysis
 
-Reconstructed Python code for the updated Lau and Soni manuscript. The original execution scripts were not retained in the accessible files. This is a reconstruction, not a verbatim copy of those scripts.
+## Project Overview
 
-## Run locally
+This repository contains the Python code for our research paper, *Factors Associated With Lifetime Depression Diagnosis Among U.S. Adolescents: A Cross-Sectional Analysis of the 2023–2024 National Survey of Children’s Health*.
 
-Use Python 3.10+ in a fresh virtual environment. Obtain the combined CAHMI/DRC dataset under its data-use agreement. Do not publish or redistribute the individual-level data in this repository.
+The goal of this study was to identify which family, lifestyle, and community factors were most strongly associated with lower odds of depression among U.S. adolescents.
+
+## How to Run the Code
+
+Python 3.10 or newer is recommended. Before running the analysis, download the combined 2023–2024 NSCH dataset from CAHMI/DRC and install the required Python libraries.
 
 ```sh
 pip install -r requirements.txt
@@ -12,18 +16,70 @@ python analysis.py "2023-2024_NSCH_Topical_CAHMI_DRC(2).csv" --out results
 python figures.py --results results
 ```
 
-The complete analysis may take several minutes. The included notebook is a Colab launcher. Upload the Python files and the CSV privately to the notebook runtime. Do not commit the CSV to GitHub.
+The runtime of the full analysis may take a few minutes.
+
+A Google Colab notebook is also included for users who prefer to run the analysis online. Upload the Python files and dataset privately to the Colab runtime.
+
+The individual-level dataset is not included in this repository because of the data-use agreement. Please do not upload or redistribute the dataset through GitHub.
 
 ## Methods
 
-The primary model uses 36,139 complete cases, normalized combined child weights, a binomial GLM, and a with-replacement stratified household-score sandwich covariance. The full sampling frame is preserved in variance estimation by treating observations outside the analysis domain as zero score contributions. FDR correction is applied separately to the 15 primary exposure tests, 15 categorical global tests, and 30 exploratory interactions. The categorical model also adjusts for Hispanic ethnicity. Predicted probability intervals are conditional on the observed covariate distribution. Multiple imputation pools six poverty imputations only; it does not impute missing predictors. The original models use HC1 covariance for comparison.
+The primary analysis included 36,139 adolescents with complete data. We used survey-weighted logistic regression to examine the relationship between 15 potential protective factors and lifetime depression diagnosis.
 
-## Verification and limitations
+The analysis accounted for the survey design, including stratification, household-level clustering, and combined child weights. Observations outside the study population were retained in the sampling frame for variance estimation.
 
-The reconstructed script was executed on the supplied dataset and reproduced the 106,537 survey records, 40,357 eligible adolescents, 40,132 valid outcomes, and 36,139 complete cases. The primary, nested, original HC1, ethnicity, categorical and current-depression regressions reproduced saved estimates to numerical precision, as did the categorical joint tests. The execution reached screen-time testing and timed out during the later sections; standardized predictions, pooled poverty models, interaction tests, VIF and figure generation have not been fully rerun in this reconstruction. The archived aggregate outputs from the prior analysis are supplied in reference_results for comparison. They are not generated anew by this run. Figure scripts recreate the analytical plots, not necessarily the exact published visual styling. Independent validation against R survey remains recommended. Review all outputs before submission and disclose AI-assisted code development accurately.
+Additional analyses included:
 
-## Streamlined manuscript update (December 2026)
+- False discovery rate (FDR) correction for multiple comparisons
+- Adjustment for Hispanic ethnicity
+- Categorical analysis of protective factors
+- Analysis of current depression diagnosis
+- Multiple imputation using six poverty imputations
+- Predicted probabilities
+- Exploratory interaction tests
+- Variance inflation factor (VIF) analysis
+- Comparison with the original HC1 covariance models
 
-The current standard-citation and online-citation manuscripts report four tables and one forest plot. The underlying models are unchanged. Run `python manuscript_tables.py --results results` to export their numerical sources and `python figures.py --results results` to generate the single forest plot. The full analysis deliberately retains exploratory outputs for transparency; these are not supplementary manuscript requirements.
+FDR correction was performed separately for the 15 primary exposure tests, 15 categorical tests, and 30 exploratory interaction tests. Missing predictors other than poverty were not imputed.
 
-A fresh run reproduced the primary, descriptive, ethnicity, current, categorical, screen-time, missingness, selection and predicted probability outputs against the archived results. Pooled poverty point estimates and the five reported confidence intervals agree at manuscript precision; small p-value and interval differences remain because of the pooling degrees-of-freedom implementation. The run reached its execution limit before completing interaction and VIF verification. The archived outputs are retained unchanged. The figure is a recreation, not a pixel-identical copy. Independent R survey validation is still outstanding. Do not claim the full workflow is independently validated.
+## Verification and Limitations
+
+The reconstructed code was tested using the original dataset and reproduced the following sample sizes:
+
+- Total survey records: 106,537
+- Eligible adolescents: 40,357
+- Adolescents with valid depression outcomes: 40,132
+- Complete cases for the primary analysis: 36,139
+
+The primary regression models and several additional analyses reproduced the original saved results.
+
+However, some parts of the analysis could not be fully verified because of execution time limits. These include the exploratory interaction tests and VIF analysis.
+
+The original aggregate results are included in the `reference_results` folder for comparison. These are archived results rather than newly generated outputs.
+
+Independent verification using the R survey package has not yet been completed.
+
+## Manuscript Update (December 2026)
+
+The updated manuscript contains four tables and one forest plot. The underlying statistical models have not changed.
+
+To generate the manuscript tables and forest plot, run:
+
+```sh
+python manuscript_tables.py --results results
+python figures.py --results results
+```
+
+The updated code reproduced the primary regression, descriptive statistics, ethnicity-adjusted models, current depression models, categorical models, screen-time analysis, missingness analysis, selection analysis, and predicted probabilities.
+
+The pooled poverty estimates and five reported confidence intervals also matched the manuscript at the reported level of precision. Small differences in some p-values and confidence intervals remain because of differences in the pooling method.
+
+The forest plot displays the same analytical results but may differ slightly in appearance from the manuscript figure.
+
+Additional exploratory results are included in this repository for transparency.
+
+## Authors
+
+Justin J.K. Lau — Manhasset Secondary School
+
+Ansh Soni — Department of Psychology, University of Pennsylvania
