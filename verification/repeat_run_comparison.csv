@@ -1,0 +1,16 @@
+file,rows,columns,max_abs_numeric_diff,pass_tolerance
+ascertainment.csv,45,13,1.8096635301390052e-14,True
+categorical.csv,58,8,7.260858581048524e-14,True
+categorical_joint.csv,15,5,3.410605131648481e-13,True
+demographics.csv,159,9,1.0018028073766061e-16,True
+ethnicity.csv,36,9,7.505107646466058e-14,True
+missingness.csv,551,7,0.0,True
+model1.csv,18,8,3.1807889655510735e-14,True
+model2.csv,20,8,1.0658141036401503e-14,True
+multinomial.csv,105,10,8.462563982902793e-12,True
+no_adversity.csv,33,9,1.0325074129013956e-13,True
+outcome_groups.csv,6,8,0.0,True
+poverty_imputations.csv,36,9,4.440892098500626e-15,True
+predictor_imputation.csv,35,9,1.1657341758564144e-14,True
+primary.csv,35,9,1.1790568521519162e-13,True
+screen_nonlinear.csv,1,4,3.108624468950438e-14,True

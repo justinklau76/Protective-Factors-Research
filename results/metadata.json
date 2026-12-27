@@ -1,0 +1,22 @@
+{
+  "full_n": 106537,
+  "adolescent_n": 40357,
+  "valid_lifetime_n": 40132,
+  "lifetime_cases": 5276,
+  "current_status_missing": 75,
+  "complete_case_n": 36139,
+  "full_strata": 102,
+  "min_psu_per_stratum": 30,
+  "max_psu_per_stratum": 8594,
+  "design_df": 106435,
+  "weighted_lifetime": 0.10806521386909688,
+  "lifetime_lower": 0.10210677641435734,
+  "lifetime_upper": 0.11402365132383643,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "scipy": "1.17.0",
+  "imputations": 20,
+  "sweeps": 3,
+  "seed": 20261225
+}

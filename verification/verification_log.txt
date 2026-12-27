@@ -1,0 +1,25 @@
+Survey, eligible, valid, complete: 106537 40357 40132 36139 strata: 102
+model1 max coefficient difference 1.2044619204787388e-08 max SE difference 1.6597075935820271e-09 max gradient 3.662062209092154e-05
+model2 max coefficient difference 1.224435841606919e-08 max SE difference 1.2337188493027895e-09 max gradient 2.9028561139197995e-05
+primary max coefficient difference 8.003197382588922e-09 max SE difference 2.2470092453374946e-09 max gradient 1.2710688795741776e-05
+ screen_code         category     n  denominator
+           1 Less than 1 hour  1175        36139
+           2           1 hour  2896        36139
+           3          2 hours  9223        36139
+           4          3 hours  9098        36139
+           5  4 or more hours 13747        36139
+ascertainment.csv matches full rerun
+categorical.csv matches full rerun
+categorical_joint.csv matches full rerun
+demographics.csv matches full rerun
+ethnicity.csv matches full rerun
+missingness.csv matches full rerun
+model1.csv matches full rerun
+model2.csv matches full rerun
+multinomial.csv matches full rerun
+no_adversity.csv matches full rerun
+outcome_groups.csv matches full rerun
+poverty_imputations.csv matches full rerun
+predictor_imputation.csv matches full rerun
+primary.csv matches full rerun
+screen_nonlinear.csv matches full rerun
