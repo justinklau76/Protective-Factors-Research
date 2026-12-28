@@ -1,0 +1,20 @@
+# Protect private research data
+*.csv
+*.sav
+*.dta
+*.sas7bdat
+*.parquet
+*.xlsx
+*.xls
+*.zip
+*.rds
+*.pkl
+data/
+private_data/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+results_reproduced/
+verification_reproduced/
+.env
+.DS_Store
